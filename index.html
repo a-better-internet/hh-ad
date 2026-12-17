@@ -598,31 +598,31 @@
   /* ---------- QUESTIONS ----------
      Each answer scores songs on one or two of the spreadsheet's criteria. */
   const QUESTIONS = [
-    { q: "A wizard lets you control the weather for one day. You pick\u2026", a: [
-      { t: "Crank the sun to 11. Sunburn season, baby.",     m: { season: "Summer", weather: "Sunny" } },
-      { t: "Sweater weather with a side of overcast",        m: { season: "Fall",   weather: "Cloudy" } },
-      { t: "Freezing rain, so you can stay in and brood",    m: { season: "Winter", weather: "Rainy" } },
-      { t: "A spring thunderstorm. Make it dramatic.",       m: { season: "Spring", weather: "Stormy" } } ] },
-    { q: "You\u2019ve been cast in a music video. Where\u2019s the shoot?", a: [
-      { t: "A neon-lit alley at 3 a.m.",                     m: { setting: "City",      time: "Midnight" } },
-      { t: "Slow-mo on the beach at golden hour",            m: { setting: "Beach",     time: "Dusk" } },
-      { t: "A mountaintop at sunrise, hair blowing dramatically", m: { setting: "Mountains", time: "Dawn" } },
-      { t: "A hay bale, a pickup truck and a lazy afternoon", m: { setting: "Country",   time: "Afternoon" } } ] },
-    { q: "Your houseplant can talk. What\u2019s it telling the other plants about you?", a: [
-      { t: "\u201cThey hum while they water me. It\u2019s a lot.\u201d",      m: { mood: "Happy" } },
-      { t: "\u201cThey play sad songs to me at night.\u201d",                   m: { mood: "Sad" } },
-      { t: "\u201cThey checked the locks twice. Then again.\u201d",             m: { mood: "Fear" } },
-      { t: "\u201cThey yelled at the toaster again.\u201d",                     m: { mood: "Anger" } } ] },
-    { q: "You find a secret door in your basement. What\u2019s behind it?", a: [
-      { t: "A floating forest where the clocks melt",        m: { vibe: "Dreamy" } },
-      { t: "Your childhood bedroom, exactly as you left it", m: { vibe: "Nostalgic" } },
-      { t: "A candlelit table set for two",                  m: { vibe: "Romantic" } },
-      { t: "A getaway car with the engine running",          m: { vibe: "Rebellious" } } ] },
-    { q: "It\u2019s the final round. Pick your lifeline!", a: [
-      { t: "Sprint the obstacle course",                     m: { energy: "Physical",  pacing: "Allegro" } },
-      { t: "Phone a friend (and cry a little)",              m: { energy: "Emotional", pacing: "Andante" } },
-      { t: "Solve the giant puzzle board",                   m: { energy: "Mental",    pacing: "Moderato" } },
-      { t: "Close your eyes and trust the universe",         m: { energy: "Spiritual", pacing: "Adagio" } } ] }
+    { q: "Pick your perfect forecast.", a: [
+      { t: "Endless summer sunshine",          m: { season: "Summer", weather: "Sunny" } },
+      { t: "A grey, cozy fall afternoon",      m: { season: "Fall",   weather: "Cloudy" } },
+      { t: "Winter rain against the window",   m: { season: "Winter", weather: "Rainy" } },
+      { t: "A spring thunderstorm rolling in", m: { season: "Spring", weather: "Stormy" } } ] },
+    { q: "Where would we find you?", a: [
+      { t: "City streets after midnight",          m: { setting: "City",      time: "Midnight" } },
+      { t: "On the beach as the sun goes down",    m: { setting: "Beach",     time: "Dusk" } },
+      { t: "A mountain trail at first light",      m: { setting: "Mountains", time: "Dawn" } },
+      { t: "A country porch on a lazy afternoon",  m: { setting: "Country",   time: "Afternoon" } } ] },
+    { q: "Be honest \u2014 how have you been feeling lately?", a: [
+      { t: "On top of the world",        m: { mood: "Happy" } },
+      { t: "A little blue",              m: { mood: "Sad" } },
+      { t: "Restless and on edge",       m: { mood: "Fear" } },
+      { t: "Fired up and ready to fight", m: { mood: "Anger" } } ] },
+    { q: "Pick tonight\u2019s movie.", a: [
+      { t: "Something surreal and dreamlike",              m: { vibe: "Dreamy" } },
+      { t: "An old favorite you\u2019ve seen a hundred times", m: { vibe: "Nostalgic" } },
+      { t: "A sweeping love story",                        m: { vibe: "Romantic" } },
+      { t: "A heist where the underdogs win",              m: { vibe: "Rebellious" } } ] },
+    { q: "How do you recharge?", a: [
+      { t: "Dancing until my feet hurt",                   m: { energy: "Physical",  pacing: "Allegro" } },
+      { t: "A long heart-to-heart with a friend",          m: { energy: "Emotional", pacing: "Andante" } },
+      { t: "Getting lost in a puzzle or a good book",      m: { energy: "Mental",    pacing: "Moderato" } },
+      { t: "Quiet time alone \u2014 stargazing, meditating", m: { energy: "Spiritual", pacing: "Adagio" } } ] }
   ];
 
   // How much a match on each criterion counts. Mood and vibe weigh most.
