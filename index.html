@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Which House &amp; Hawk Song Are You?</title>
-<meta name="description" content="Which House & Hawk song are you? Take the test, get your song, unlock your potential. Quiz coming soon.">
+<meta name="description" content="Which House & Hawk song are you? Take the test, get your song, unlock your potential, tell your friends.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,900&display=swap" rel="stylesheet">
@@ -180,12 +180,12 @@
     text-shadow: 0 2px 6px rgba(8, 2, 35, .5);
   }
 
-  /* ---------- COMING SOON ---------- */
-  .soon {
+  /* ---------- START ---------- */
+  .start {
     margin-top: clamp(36px, 5vw, 56px);
     text-align: center;
   }
-  .soon .pill {
+  .pill {
     display: inline-block;
     font-weight: 800;
     font-size: .8rem;
@@ -197,13 +197,232 @@
     border-radius: 999px;
     box-shadow: 0 3px 0 var(--yellow-dark);
   }
-  .soon h3 {
+
+  .btn {
+    display: inline-block;
+    font: 900 clamp(1.05rem, 2.2vw, 1.35rem) "Montserrat", sans-serif;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-decoration: none;
+    padding: 18px 40px;
+    border: 0;
+    border-radius: 14px;
+    cursor: pointer;
+    color: var(--navy);
+    background: linear-gradient(180deg, #ffe45c 0%, var(--yellow) 50%, #f7b900 100%);
+    box-shadow: 0 6px 0 #b86a00, 0 12px 24px rgba(8, 2, 35, .45);
+    transition: transform .1s, box-shadow .1s, filter .15s;
+  }
+  .btn:hover { filter: brightness(1.06); }
+  .btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #b86a00, 0 4px 10px rgba(8, 2, 35, .45); }
+  .btn.ghost {
+    color: var(--white);
+    background: rgba(255, 255, 255, .08);
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35);
+  }
+  .btn.ghost:active { transform: translateY(2px); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .35); }
+  .start .btn { margin-top: 18px; }
+
+  /* ---------- MARQUEE-BULB GOLD FRAME ---------- */
+  .quiz {
+    margin: clamp(36px, 5vw, 56px) auto 0;
+    max-width: 720px;
+  }
+  .marquee {
+    position: relative;
+    padding: 18px;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #fff0b0 0%, var(--gold) 22%, #c98a1c 48%, #ffe08a 70%, var(--gold-dark) 100%);
+    box-shadow:
+      0 0 0 2px #7a4b0c,
+      0 0 40px rgba(255, 196, 60, .35),
+      0 18px 40px rgba(8, 2, 35, .6);
+  }
+  .marquee::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 17px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle, #fffbe6 0 2.4px, #ffd35a 3px, transparent 4.2px) 0 0 / 15px 15px repeat-x,
+      radial-gradient(circle, #fffbe6 0 2.4px, #ffd35a 3px, transparent 4.2px) 0 100% / 15px 15px repeat-x,
+      radial-gradient(circle, #fffbe6 0 2.4px, #ffd35a 3px, transparent 4.2px) 0 0 / 15px 15px repeat-y,
+      radial-gradient(circle, #fffbe6 0 2.4px, #ffd35a 3px, transparent 4.2px) 100% 0 / 15px 15px repeat-y;
+    filter: drop-shadow(0 0 3px rgba(255, 230, 140, .9));
+    animation: twinkle 1.6s steps(2) infinite;
+  }
+  @keyframes twinkle {
+    0%  { opacity: 1; }
+    50% { opacity: .72; }
+  }
+
+  .stage {
+    position: relative;
+    border-radius: 10px;
+    padding: clamp(22px, 4vw, 40px);
+    background:
+      radial-gradient(ellipse 90% 70% at 50% 0%, rgba(140, 100, 230, .45), transparent 70%),
+      linear-gradient(170deg, #241466 0%, var(--bg-mid) 100%);
+    box-shadow: inset 0 0 0 2px #e9c46a;
+    min-height: 420px;
+  }
+  .stage > * { animation: rise .35s ease both; }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .progress {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 800;
+    font-size: .8rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--lavender);
+  }
+  .dots { display: flex; gap: 8px; }
+  .dots i {
+    width: 12px; height: 12px; border-radius: 50%;
+    background: rgba(255, 255, 255, .18);
+  }
+  .dots i.on {
+    background: var(--yellow);
+    box-shadow: 0 2px 0 var(--yellow-dark), 0 0 10px rgba(255, 210, 26, .6);
+  }
+
+  .question {
     margin-top: 18px;
     font-weight: 900;
     text-transform: uppercase;
-    font-size: clamp(.7rem, 3.8vw, 2.1rem);
+    font-size: clamp(1.4rem, 3.6vw, 2.1rem);
+    line-height: 1.12;
+  }
+
+  .answers {
+    margin-top: 24px;
+    display: grid;
+    gap: 12px;
+  }
+  .answer {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    text-align: left;
+    font: 700 clamp(1rem, 2vw, 1.15rem) "Montserrat", sans-serif;
+    color: var(--white);
+    padding: 14px 18px;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, .08);
+    box-shadow: inset 0 0 0 2px rgba(185, 178, 236, .35), 0 4px 0 rgba(10, 4, 40, .5);
+    transition: background .15s, box-shadow .15s, transform .1s;
+  }
+  .answer:hover, .answer:focus-visible {
+    outline: none;
+    background: rgba(255, 210, 26, .14);
+    box-shadow: inset 0 0 0 2px var(--yellow), 0 4px 0 rgba(10, 4, 40, .5);
+  }
+  .answer:active { transform: translateY(3px); box-shadow: inset 0 0 0 2px var(--yellow), 0 1px 0 rgba(10, 4, 40, .5); }
+  .answer.picked {
+    background: rgba(255, 210, 26, .22);
+    box-shadow: inset 0 0 0 2px var(--yellow), 0 4px 0 rgba(10, 4, 40, .5);
+  }
+  .answer .letter {
+    flex: none;
+    font-weight: 900;
+    font-size: 1.9rem;
+    line-height: 1;
+    min-width: 1.1em;
+    color: var(--yellow);
+    text-shadow:
+      0 1px 0 #f5b400,
+      0 2px 0 var(--yellow-dark),
+      0 3px 0 var(--navy),
+      0 5px 8px rgba(8, 2, 35, .55);
+  }
+
+  .back {
+    margin-top: 20px;
+    font: 700 .85rem "Montserrat", sans-serif;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    padding: 6px 0;
+  }
+  .back:hover { color: var(--white); }
+  .back[hidden] { display: none; }
+
+  /* result */
+  .result { text-align: center; }
+  .result .kicker {
+    margin-top: 8px;
+    font-weight: 800;
+    font-size: .9rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--lavender);
+  }
+  .result .song {
+    margin-top: 14px;
+    font-weight: 900;
+    text-transform: uppercase;
+    font-size: clamp(1.8rem, 6vw, 3.2rem);
     line-height: 1.05;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
+  }
+  .result .blurb {
+    margin: 22px auto 0;
+    max-width: 34em;
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    color: #e6e2fb;
+  }
+  .result .blurb b { color: var(--yellow); font-weight: 800; }
+  .tags {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .tags span {
+    font-weight: 800;
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    color: var(--white);
+    background: rgba(255, 255, 255, .1);
+    box-shadow: inset 0 0 0 1.5px rgba(185, 178, 236, .45);
+  }
+  .actions {
+    margin-top: 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .actions .btn { padding: 15px 26px; font-size: 1rem; }
+  .toast {
+    margin-top: 14px;
+    min-height: 1.3em;
+    font-weight: 700;
+    font-size: .9rem;
+    color: var(--yellow);
+  }
+  .retake {
+    margin-top: 6px;
   }
 
   footer {
@@ -227,7 +446,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .qmarks i { animation: none; }
+    .qmarks i, .marquee::before, .stage > * { animation: none; }
   }
 </style>
 </head>
@@ -254,9 +473,15 @@
       </div>
     </section>
 
-    <section class="soon">
-      <span class="pill">Stay Tuned</span>
-      <h3><span class="w3d">Check Back &mdash;</span> <span class="y3d">Quiz Is Coming Soon!</span></h3>
+    <section class="start" id="start">
+      <span class="pill">5 Questions &middot; No Wrong Answers</span><br>
+      <button class="btn" id="startBtn" type="button">Take The Test</button>
+    </section>
+
+    <section class="quiz" id="quiz" hidden>
+      <div class="marquee">
+        <div class="stage" id="stage" aria-live="polite"></div>
+      </div>
     </section>
 
     <footer>&copy; <span id="yr"></span> House &amp; Hawk</footer>
@@ -265,6 +490,178 @@
 <script>
   document.getElementById("yr").textContent = new Date().getFullYear();
 
+  /* ---------- SONGS (from the criteria spreadsheet) ---------- */
+  const SONGS = [{"title":"Awestruck","season":"Fall","time":"Dusk","mood":"Sad","vibe":"Nostalgic","weather":"Cloudy","energy":"Spiritual","setting":"City","pacing":"Moderato","link":"https://open.spotify.com/track/2jA2N3gE9F35v0BLrEYAvm?si=ace93605d75642cf"},
+    {"title":"I Need A Friend","season":"Fall","time":"Afternoon","mood":"Sad","vibe":"Nostalgic","weather":"Cloudy","energy":"Emotional","setting":"City","pacing":"Moderato","link":"https://open.spotify.com/track/7JQPeCoBUm1nKyUcEX6kWm?si=5773ef4d92ce4a00"},
+    {"title":"Just A Million Miles","season":"Summer","time":"Dusk","mood":"Sad","vibe":"Romantic","weather":"Cloudy","energy":"Emotional","setting":"Beach","pacing":"Andante","link":"https://open.spotify.com/track/31sF7mo7mjN9YTO9g7mzq5?si=03ffb377744242bf"},
+    {"title":"Let's Make A Movie","season":"Summer","time":"Dusk","mood":"Happy","vibe":"Romantic","weather":"Sunny","energy":"Physical","setting":"Beach","pacing":"Moderato","link":"https://open.spotify.com/track/6SpEXkl527ZV16dIbi1afl?si=79eab86393354df6"},
+    {"title":"Uncanny Likeness","season":"Summer","time":"Midnight","mood":"Sad","vibe":"Romantic","weather":"Sunny","energy":"Spiritual","setting":"Beach","pacing":"Andante","link":"https://open.spotify.com/track/2lFXV8GCpykXPS3tphwCTu?si=f7be8d9ffea44356"},
+    {"title":"That's Rich","season":"Spring","time":"Afternoon","mood":"Anger","vibe":"Rebellious","weather":"Sunny","energy":"Physical","setting":"City","pacing":"Allegro","link":"https://open.spotify.com/track/4bVe18nCrvUFldQHQAoRL8?si=17326ef444f64a77"},
+    {"title":"Only You Know How I Feel","season":"Summer","time":"Midnight","mood":"Happy","vibe":"Romantic","weather":"Sunny","energy":"Emotional","setting":"City","pacing":"Allegro","link":"https://open.spotify.com/track/73ynk4LCw2RlTU1RrzM0zP?si=0ffa5cc7867c4060"},
+    {"title":"Forever Hot","season":"Fall","time":"Dusk","mood":"Happy","vibe":"Romantic","weather":"Cloudy","energy":"Physical","setting":"Beach","pacing":"Allegro","link":"https://open.spotify.com/track/0sfIVew7p2owggDpeJe2RE?si=b206b06020b04fe2"},
+    {"title":"Is It Any Wonder?","season":"Winter","time":"Midnight","mood":"Anger","vibe":"Nostalgic","weather":"Rainy","energy":"Emotional","setting":"City","pacing":"Andante","link":"https://open.spotify.com/track/2Xcebash7zSqLVEtpXfwSW?si=bb5659efa5d54e2c"},
+    {"title":"Hidden Cities of World War III","season":"Winter","time":"Afternoon","mood":"Anger","vibe":"Rebellious","weather":"Rainy","energy":"Physical","setting":"City","pacing":"Moderato","link":"https://open.spotify.com/track/5EqCS3GqmirB1zpHFgYtyU?si=95a185e675514d35"},
+    {"title":"I Gotta Worry","season":"Fall","time":"Afternoon","mood":"Fear","vibe":"Rebellious","weather":"Sunny","energy":"Emotional","setting":"Country","pacing":"Moderato","link":"https://open.spotify.com/track/2hWax7rGJK0jVWlgvOsJw3?si=5f713a1ef4bd4a04"},
+    {"title":"Mirrors & Applause","season":"Winter","time":"Dawn","mood":"Anger","vibe":"Dreamy","weather":"Cloudy","energy":"Spiritual","setting":"Mountains","pacing":"Andante","link":"https://open.spotify.com/track/5eespgI058zkMnJ35IJqpD?si=717fc7b04d284a34"},
+    {"title":"This World Will Never Pass Me By","season":"Winter","time":"Dusk","mood":"Happy","vibe":"Nostalgic","weather":"Rainy","energy":"Physical","setting":"City","pacing":"Moderato","link":"https://open.spotify.com/track/3HX5Qfw6MLnsC8DOAgZHp8?si=a269b6ff72fe4509"},
+    {"title":"Tinted Windows","season":"Winter","time":"Midnight","mood":"Sad","vibe":"Dreamy","weather":"Rainy","energy":"Emotional","setting":"City","pacing":"Moderato","link":"https://open.spotify.com/track/3bu8jXLyRjgTNeDceFyQH0?si=927f81941f564421"},
+    {"title":"Under The Tunnel","season":"Winter","time":"Dawn","mood":"Happy","vibe":"Romantic","weather":"Rainy","energy":"Emotional","setting":"City","pacing":"Adagio","link":"https://open.spotify.com/track/1077uZYOALRQ1Kow47NkuM?si=9bc528af417b4cb0"},
+    {"title":"Open The Safe","season":"Summer","time":"Dawn","mood":"Happy","vibe":"Rebellious","weather":"Cloudy","energy":"Physical","setting":"Country","pacing":"Allegro","link":"https://open.spotify.com/track/7FQS7Luuk1PEblK4XcYTAG?si=a0fac7f9ef57473f"},
+    {"title":"You Leave Me No Choice","season":"Fall","time":"Afternoon","mood":"Anger","vibe":"Nostalgic","weather":"Rainy","energy":"Emotional","setting":"Mountains","pacing":"Andante","link":"https://open.spotify.com/track/2BuuggaiRAJhaFyynkGMxN?si=793971ba50ee47c3"},
+    {"title":"Pictures of the Sky","season":"Fall","time":"Dusk","mood":"Anger","vibe":"Rebellious","weather":"Stormy","energy":"Mental","setting":"Mountains","pacing":"Andante","link":"https://open.spotify.com/track/3nbAjlvBDpztOaAmmuUkr0?si=acb729c9df434778"},
+    {"title":"Singer Feared Dead","season":"Summer","time":"Afternoon","mood":"Fear","vibe":"Rebellious","weather":"Rainy","energy":"Mental","setting":"Country","pacing":"Moderato","link":"https://open.spotify.com/track/68r7vSBKXXkwHZlaYXTMVu?si=d856734f187d4c99"},
+    {"title":"Hell Friends","season":"Fall","time":"Afternoon","mood":"Happy","vibe":"Rebellious","weather":"Sunny","energy":"Emotional","setting":"Country","pacing":"Moderato","link":"https://open.spotify.com/track/5rnnDEtKgKlb7Kt8z6lXes?si=54d657353f0e44db"},
+    {"title":"Angie 2","season":"Winter","time":"Midnight","mood":"Anger","vibe":"Rebellious","weather":"Stormy","energy":"Mental","setting":"City","pacing":"Allegro","link":"https://open.spotify.com/track/1LeWoA19TINOvA3svsCKNJ?si=8502f1223afe49ab"},
+    {"title":"In Light of Midnight","season":"Fall","time":"Dusk","mood":"Fear","vibe":"Dreamy","weather":"Sunny","energy":"Spiritual","setting":"Country","pacing":"Andante","link":"https://open.spotify.com/track/4fx0NPOO6zj6T1Yfak3v49?si=2c7c25acd86c4a68"},
+    {"title":"Mother's Grave Is Occupied","season":"Fall","time":"Afternoon","mood":"Fear","vibe":"Rebellious","weather":"Sunny","energy":"Spiritual","setting":"Mountains","pacing":"Allegro","link":"https://open.spotify.com/track/7gVV28MMpd5NDNbxr4FwfZ?si=bc6d801831ba4636"},
+    {"title":"Favorite Backstory","season":"Winter","time":"Dusk","mood":"Sad","vibe":"Romantic","weather":"Cloudy","energy":"Emotional","setting":"Country","pacing":"Andante","link":"https://open.spotify.com/track/7n2LxCkSKG2rX8eMn0DXsD?si=87d1b3f53fea4bda"},
+    {"title":"Boy Named Sunshine","season":"Summer","time":"Midnight","mood":"Happy","vibe":"Nostalgic","weather":"Cloudy","energy":"Emotional","setting":"Country","pacing":"Moderato","link":"https://open.spotify.com/track/1kyHSOscAGYkmanklhHe05?si=6673065d95c945ca"},
+    {"title":"Looking At The Man","season":"Winter","time":"Midnight","mood":"Anger","vibe":"Rebellious","weather":"Rainy","energy":"Physical","setting":"City","pacing":"Allegro","link":"https://open.spotify.com/track/5LtOayACkszBcH9P6QVqLm?si=56de0cefd8e843ba"},
+    {"title":"The Easiest One","season":"Fall","time":"Dusk","mood":"Happy","vibe":"Romantic","weather":"Cloudy","energy":"Emotional","setting":"Mountains","pacing":"Moderato","link":"https://open.spotify.com/track/2zMKzFD8EZQ0AOm2JaMxJ6?si=97bfa00982344e14"},
+    {"title":"Back of the Car","season":"Fall","time":"Midnight","mood":"Fear","vibe":"Rebellious","weather":"Stormy","energy":"Mental","setting":"Country","pacing":"Andante","link":"https://open.spotify.com/track/69vs8XDPKHAjzIZeZB5g83?si=339579b72a6e4987"},
+    {"title":"Local Legend","season":"Winter","time":"Dusk","mood":"Happy","vibe":"Dreamy","weather":"Sunny","energy":"Spiritual","setting":"Beach","pacing":"Moderato","link":"https://open.spotify.com/track/0axmwGpmIv51JOyMiWzS48?si=422fb5df32e64e11"},
+    {"title":"I Do A Lot of Different Things","season":"Winter","time":"Afternoon","mood":"Sad","vibe":"Nostalgic","weather":"Cloudy","energy":"Emotional","setting":"City","pacing":"Andante","link":"https://open.spotify.com/track/1VuR7TA63lNyB0SQETwDGA?si=fbc6a871fe3b4be4"}];
+
+  /* ---------- QUESTIONS ----------
+     Each answer scores songs on one or two of the spreadsheet's criteria. */
+  const QUESTIONS = [
+    { q: "Pick your perfect forecast.", a: [
+      { t: "Endless summer sunshine",          m: { season: "Summer", weather: "Sunny" } },
+      { t: "A grey, cozy fall afternoon",      m: { season: "Fall",   weather: "Cloudy" } },
+      { t: "Winter rain against the window",   m: { season: "Winter", weather: "Rainy" } },
+      { t: "A spring thunderstorm rolling in", m: { season: "Spring", weather: "Stormy" } } ] },
+    { q: "Where would we find you?", a: [
+      { t: "City streets after midnight",          m: { setting: "City",      time: "Midnight" } },
+      { t: "On the beach as the sun goes down",    m: { setting: "Beach",     time: "Dusk" } },
+      { t: "A mountain trail at first light",      m: { setting: "Mountains", time: "Dawn" } },
+      { t: "A country porch on a lazy afternoon",  m: { setting: "Country",   time: "Afternoon" } } ] },
+    { q: "Be honest \u2014 how have you been feeling lately?", a: [
+      { t: "On top of the world",        m: { mood: "Happy" } },
+      { t: "A little blue",              m: { mood: "Sad" } },
+      { t: "Restless and on edge",       m: { mood: "Fear" } },
+      { t: "Fired up and ready to fight", m: { mood: "Anger" } } ] },
+    { q: "Pick tonight\u2019s movie.", a: [
+      { t: "Something surreal and dreamlike",              m: { vibe: "Dreamy" } },
+      { t: "An old favorite you\u2019ve seen a hundred times", m: { vibe: "Nostalgic" } },
+      { t: "A sweeping love story",                        m: { vibe: "Romantic" } },
+      { t: "A heist where the underdogs win",              m: { vibe: "Rebellious" } } ] },
+    { q: "How do you recharge?", a: [
+      { t: "Dancing until my feet hurt",                   m: { energy: "Physical",  pacing: "Allegro" } },
+      { t: "A long heart-to-heart with a friend",          m: { energy: "Emotional", pacing: "Andante" } },
+      { t: "Getting lost in a puzzle or a good book",      m: { energy: "Mental",    pacing: "Moderato" } },
+      { t: "Quiet time alone \u2014 stargazing, meditating", m: { energy: "Spiritual", pacing: "Adagio" } } ] }
+  ];
+
+  // How much a match on each criterion counts. Mood and vibe weigh most.
+  const WEIGHTS = { mood: 3, vibe: 3, season: 1.5, weather: 1.5, setting: 1.5, time: 1.5, energy: 1.5, pacing: 1 };
+  const PACE = ["Adagio", "Andante", "Moderato", "Allegro"];
+
+  function score(song, answers) {
+    let total = 0;
+    answers.forEach((pick, qi) => {
+      const wants = QUESTIONS[qi].a[pick].m;
+      for (const key in wants) {
+        if (song[key] === wants[key]) total += WEIGHTS[key];
+        else if (key === "pacing" && Math.abs(PACE.indexOf(song[key]) - PACE.indexOf(wants[key])) === 1) total += WEIGHTS[key] * 0.4;
+      }
+    });
+    return total;
+  }
+
+  function pickSong(answers) {
+    const scores = SONGS.map(s => score(s, answers));
+    const best = Math.max(...scores);
+    const tied = SONGS.filter((s, i) => scores[i] === best);
+    // Same answers always give the same song; ties spread across songs.
+    const seed = answers.reduce((n, a, i) => n + a * Math.pow(4, i), 0);
+    return tied[seed % tied.length];
+  }
+
+  /* ---------- UI ---------- */
+  const startEl = document.getElementById("start");
+  const quizEl = document.getElementById("quiz");
+  const stage = document.getElementById("stage");
+  const LETTERS = ["A", "B", "C", "D"];
+  const PHRASE = {
+    time:    { Dawn: "at dawn", Afternoon: "in the afternoon", Dusk: "at dusk", Midnight: "at midnight" },
+    setting: { City: "in the city", Beach: "on the beach", Mountains: "in the mountains", Country: "in the country" },
+    mood:    { Happy: "on top of the world", Sad: "a little blue", Fear: "restless", Anger: "fired up" }
+  };
+  let answers = [];
+
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  function showQuestion(i) {
+    const Q = QUESTIONS[i];
+    const dots = QUESTIONS.map((_, d) => `<i class="${d <= i ? "on" : ""}"></i>`).join("");
+    stage.innerHTML = `
+      <div>
+        <div class="progress"><span>Question ${i + 1} of ${QUESTIONS.length}</span><span class="dots">${dots}</span></div>
+        <h2 class="question w3d">${esc(Q.q)}</h2>
+        <div class="answers">
+          ${Q.a.map((a, k) => `<button type="button" class="answer${answers[i] === k ? " picked" : ""}" data-k="${k}"><span class="letter">${LETTERS[k]}</span><span>${esc(a.t)}</span></button>`).join("")}
+        </div>
+        <button type="button" class="back" ${i === 0 ? "hidden" : ""}>&larr; Back</button>
+      </div>`;
+    stage.querySelectorAll(".answer").forEach(btn => btn.addEventListener("click", () => {
+      btn.classList.add("picked");
+      answers[i] = Number(btn.dataset.k);
+      setTimeout(() => (i + 1 < QUESTIONS.length ? showQuestion(i + 1) : showResult()), 220);
+    }));
+    stage.querySelector(".back").addEventListener("click", () => showQuestion(i - 1));
+  }
+
+  function showResult() {
+    const song = pickSong(answers);
+    const lc = v => v.toLowerCase();
+    stage.innerHTML = `
+      <div class="result">
+        <span class="pill">Your Song</span>
+        <p class="kicker">You are&hellip;</p>
+        <h2 class="song y3d">${esc(song.title)}</h2>
+        <p class="blurb">
+          You're a <b>${esc(lc(song.season))}</b> soul who comes alive <b>${esc(PHRASE.time[song.time])}</b>,
+          most at home <b>${esc(PHRASE.setting[song.setting])}</b> under <b>${esc(lc(song.weather))}</b> skies.
+          Lately you've been feeling <b>${esc(PHRASE.mood[song.mood])}</b>, your heart runs <b>${esc(lc(song.vibe))}</b>,
+          your energy is <b>${esc(lc(song.energy))}</b>, and you move through life at ${/^[aeiou]/i.test(song.pacing) ? "an" : "a"} <b>${esc(lc(song.pacing))}</b> pace.
+        </p>
+        <div class="tags">
+          ${["season", "time", "mood", "vibe", "weather", "energy", "setting", "pacing"].map(k => `<span>${esc(song[k])}</span>`).join("")}
+        </div>
+        <div class="actions">
+          <a class="btn" href="${esc(song.link)}" target="_blank" rel="noopener">Listen On Spotify</a>
+          <button type="button" class="btn ghost" id="shareBtn">Tell Your Friends</button>
+        </div>
+        <div class="toast" id="toast" role="status"></div>
+        <button type="button" class="back retake" id="retakeBtn">&#8635; Take It Again</button>
+      </div>`;
+    document.getElementById("shareBtn").addEventListener("click", () => share(song));
+    document.getElementById("retakeBtn").addEventListener("click", () => { answers = []; showQuestion(0); });
+  }
+
+  async function share(song) {
+    const url = location.href.split("#")[0].split("?")[0];
+    const text = `I got "${song.title}"! Which House & Hawk song are you?`;
+    const toast = document.getElementById("toast");
+    if (navigator.share) {
+      try { await navigator.share({ title: "Which House & Hawk Song Are You?", text, url }); return; }
+      catch (e) { if (e && e.name === "AbortError") return; }
+    }
+    try {
+      await navigator.clipboard.writeText(`${text} ${url}`);
+      toast.textContent = "Copied! Paste it anywhere to share.";
+    } catch (e) {
+      toast.textContent = `${text} ${url}`;
+    }
+  }
+
+  document.getElementById("startBtn").addEventListener("click", () => {
+    answers = [];
+    startEl.hidden = true;
+    quizEl.hidden = false;
+    showQuestion(0);
+    quizEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
 </script>
 </body>
 </html>
