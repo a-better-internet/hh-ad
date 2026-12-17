@@ -30,6 +30,9 @@
 
   body {
     font-family: "Montserrat", "Gotham", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     color: var(--white);
     background:
       radial-gradient(ellipse 80% 60% at 70% 110%, rgba(140, 100, 230, .55), transparent 70%),
@@ -70,42 +73,36 @@
   .headline {
     font-weight: 900;
     text-transform: uppercase;
-    line-height: .98;
-    letter-spacing: -.01em;
+    line-height: 1.04;
+    letter-spacing: .01em;
     font-size: clamp(2.1rem, 7.4vw, 5rem);
     white-space: nowrap;
   }
 
   .headline span { display: block; }
 
-  /* white 3D extruded letters with lavender depth + navy outline */
+  /* Dimensional type. Depth is set in em so it scales with the text:
+     a short, solid extrusion with a crisp navy edge and one soft shadow
+     (instead of many stepped layers and a heavy blur). */
+  .w3d, .y3d {
+    letter-spacing: .015em;
+    paint-order: stroke fill;
+  }
   .w3d {
     color: var(--white);
     text-shadow:
-      0 1px 0 #d9d4f7,
-      0 2px 0 #b2a9ea,
-      0 3px 0 #9d93e0,
-      0 4px 0 #8a7fd6,
-      0 5px 0 #786cc9,
-      0 6px 0 #5a4db0,
-      0 7px 0 var(--navy),
-      0 8px 0 var(--navy),
-      0 12px 18px rgba(8, 2, 35, .65);
+      0 .03em 0 #b9b0ee,
+      0 .055em 0 #7d71cf,
+      0 .075em 0 var(--navy),
+      0 .1em .12em rgba(8, 2, 35, .45);
   }
-
-  /* yellow 3D extruded letters with orange depth */
   .y3d {
     color: var(--yellow);
     text-shadow:
-      0 1px 0 #ffc400,
-      0 2px 0 #f5b400,
-      0 3px 0 #eea600,
-      0 4px 0 var(--yellow-dark),
-      0 5px 0 #d58400,
-      0 6px 0 #b86a00,
-      0 7px 0 var(--navy),
-      0 8px 0 var(--navy),
-      0 12px 18px rgba(8, 2, 35, .65);
+      0 .03em 0 #f0a800,
+      0 .055em 0 #c47a00,
+      0 .075em 0 var(--navy),
+      0 .1em .12em rgba(8, 2, 35, .45);
   }
 
   /* floating 3D question marks */
@@ -166,18 +163,17 @@
     min-width: .7em;
     color: var(--yellow);
     text-shadow:
-      0 1px 0 #f5b400,
-      0 2px 0 var(--yellow-dark),
-      0 3px 0 #c97700,
-      0 4px 0 var(--navy),
-      0 7px 10px rgba(8, 2, 35, .55);
+      0 .03em 0 #f0a800,
+      0 .055em 0 #c47a00,
+      0 .075em 0 var(--navy),
+      0 .1em .12em rgba(8, 2, 35, .45);
   }
 
   .step .label {
     font-weight: 700;
     font-size: clamp(1.1rem, 2.1vw, 1.45rem);
-    line-height: 1.2;
-    text-shadow: 0 2px 6px rgba(8, 2, 35, .5);
+    line-height: 1.25;
+    text-shadow: 0 1px 2px rgba(8, 2, 35, .35);
   }
 
   /* ---------- START ---------- */
@@ -298,8 +294,9 @@
     margin-top: 18px;
     font-weight: 900;
     text-transform: uppercase;
-    font-size: clamp(1.4rem, 3.6vw, 2.1rem);
-    line-height: 1.12;
+    font-size: clamp(1.35rem, 3.4vw, 2rem);
+    line-height: 1.2;
+    text-wrap: balance;
   }
 
   .answers {
@@ -341,10 +338,9 @@
     min-width: 1.1em;
     color: var(--yellow);
     text-shadow:
-      0 1px 0 #f5b400,
-      0 2px 0 var(--yellow-dark),
-      0 3px 0 var(--navy),
-      0 5px 8px rgba(8, 2, 35, .55);
+      0 .03em 0 #f0a800,
+      0 .055em 0 #c47a00,
+      0 .075em 0 var(--navy);
   }
 
   .back {
@@ -376,7 +372,8 @@
     font-weight: 900;
     text-transform: uppercase;
     font-size: clamp(1.8rem, 6vw, 3.2rem);
-    line-height: 1.05;
+    line-height: 1.12;
+    text-wrap: balance;
     overflow-wrap: anywhere;
   }
   .tags {
