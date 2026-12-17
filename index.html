@@ -422,6 +422,16 @@
     status.textContent = "You're on the list! We'll be in touch.";
   }
 
+  // If the host's security policy blocks the request (e.g. free Neocities
+  // sites block sending data to other websites), stop "Sending…" and say so.
+  document.addEventListener("securitypolicyviolation", (ev) => {
+    if (!/formsubmit\.co/.test(ev.blockedURI || "")) return;
+    btn.disabled = false;
+    btn.textContent = "Notify Me";
+    status.className = "status err";
+    status.textContent = "Signups can't be sent from this page right now. Please try again later.";
+  });
+
   // Back from a regular (non-AJAX) submission
   if (new URLSearchParams(location.search).has("subscribed")) showOk();
 
