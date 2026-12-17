@@ -379,15 +379,6 @@
     line-height: 1.05;
     overflow-wrap: anywhere;
   }
-  .result .blurb {
-    margin: 22px auto 0;
-    max-width: 34em;
-    font-weight: 600;
-    font-size: 1.02rem;
-    line-height: 1.55;
-    color: #e6e2fb;
-  }
-  .result .blurb b { color: var(--yellow); font-weight: 800; }
   .tags {
     margin-top: 20px;
     display: flex;
@@ -413,7 +404,89 @@
     justify-content: center;
     gap: 14px;
   }
-  .actions .btn { padding: 15px 26px; font-size: 1rem; }
+  .actions { flex-direction: column; align-items: center; gap: 18px; }
+  .actions .btn.ghost { padding: 14px 26px; font-size: .95rem; }
+
+  /* Spotify button: green, glowing, in a chasing light-bulb frame */
+  .spotify-wrap {
+    position: relative;
+    display: inline-block;
+    padding: 14px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, #fff0b0 0%, var(--gold) 25%, #c98a1c 50%, #ffe08a 75%, var(--gold-dark) 100%);
+    box-shadow: 0 0 0 2px #7a4b0c, 0 0 34px rgba(29, 185, 84, .55), 0 14px 30px rgba(8, 2, 35, .55);
+    animation: glow 1.8s ease-in-out infinite;
+  }
+  .spotify-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border-radius: 22px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle, #fffbe6 0 2.2px, #ffd35a 2.8px, transparent 3.8px) 0 0 / 14px 10px repeat-x,
+      radial-gradient(circle, #fffbe6 0 2.2px, #ffd35a 2.8px, transparent 3.8px) 0 100% / 14px 10px repeat-x,
+      radial-gradient(circle, #fffbe6 0 2.2px, #ffd35a 2.8px, transparent 3.8px) 0 0 / 10px 14px repeat-y,
+      radial-gradient(circle, #fffbe6 0 2.2px, #ffd35a 2.8px, transparent 3.8px) 100% 0 / 10px 14px repeat-y;
+    filter: drop-shadow(0 0 3px rgba(255, 230, 140, .95));
+    animation: chase .9s linear infinite;
+  }
+  @keyframes chase {
+    from { background-position: 0 0, 0 100%, 0 0, 100% 0; }
+    to   { background-position: 14px 0, -14px 100%, 0 -14px, 100% 14px; }
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 0 2px #7a4b0c, 0 0 26px rgba(29, 185, 84, .45), 0 14px 30px rgba(8, 2, 35, .55); }
+    50%      { box-shadow: 0 0 0 2px #7a4b0c, 0 0 54px rgba(29, 185, 84, .9), 0 14px 30px rgba(8, 2, 35, .55); }
+  }
+
+  .btn.spotify {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    font-size: clamp(1.25rem, 3.4vw, 1.7rem);
+    padding: 22px clamp(28px, 6vw, 56px);
+    border-radius: 14px;
+    color: #06120a;
+    background: linear-gradient(180deg, #4ff08c 0%, #1ed760 45%, #1db954 70%, #169c46 100%);
+    box-shadow: 0 7px 0 #0d6b2f, 0 12px 22px rgba(8, 2, 35, .45), inset 0 2px 0 rgba(255, 255, 255, .45);
+  }
+  .btn.spotify:active { transform: translateY(6px); box-shadow: 0 1px 0 #0d6b2f, 0 4px 10px rgba(8, 2, 35, .45), inset 0 2px 0 rgba(255, 255, 255, .45); }
+  .btn.spotify::after {
+    /* a shine that sweeps across the button */
+    content: "";
+    position: absolute;
+    top: -20%; bottom: -20%;
+    left: -60%;
+    width: 40%;
+    transform: skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .75), transparent);
+    animation: shine 2.6s ease-in-out infinite;
+  }
+  @keyframes shine {
+    0%, 55% { left: -60%; }
+    100%    { left: 130%; }
+  }
+
+  .spark {
+    position: absolute;
+    font-style: normal;
+    line-height: 1;
+    color: #fff6c2;
+    text-shadow: 0 0 6px #ffd21a, 0 0 14px rgba(255, 210, 26, .8);
+    pointer-events: none;
+    animation: twinkleStar 1.6s ease-in-out infinite;
+  }
+  .spark.s1 { top: -18px; left: -14px; font-size: 26px; animation-delay: 0s; }
+  .spark.s2 { top: -24px; right: 18%;  font-size: 16px; animation-delay: -.5s; }
+  .spark.s3 { top: 30%;  right: -22px; font-size: 22px; animation-delay: -1s; }
+  .spark.s4 { bottom: -20px; right: -10px; font-size: 18px; animation-delay: -.3s; }
+  .spark.s5 { bottom: -22px; left: 22%; font-size: 14px; animation-delay: -1.2s; }
+  .spark.s6 { top: 40%; left: -24px; font-size: 16px; animation-delay: -.8s; }
+  @keyframes twinkleStar {
+    0%, 100% { transform: scale(.3) rotate(0deg); opacity: 0; }
+    50%      { transform: scale(1) rotate(45deg); opacity: 1; }
+  }
   .toast {
     margin-top: 14px;
     min-height: 1.3em;
@@ -446,7 +519,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .qmarks i, .marquee::before, .stage > * { animation: none; }
+    .qmarks i, .marquee::before, .stage > *, .spotify-wrap, .spotify-wrap::before, .btn.spotify::after, .spark { animation: none; }
   }
 </style>
 </head>
@@ -525,31 +598,31 @@
   /* ---------- QUESTIONS ----------
      Each answer scores songs on one or two of the spreadsheet's criteria. */
   const QUESTIONS = [
-    { q: "Pick your perfect forecast.", a: [
-      { t: "Endless summer sunshine",          m: { season: "Summer", weather: "Sunny" } },
-      { t: "A grey, cozy fall afternoon",      m: { season: "Fall",   weather: "Cloudy" } },
-      { t: "Winter rain against the window",   m: { season: "Winter", weather: "Rainy" } },
-      { t: "A spring thunderstorm rolling in", m: { season: "Spring", weather: "Stormy" } } ] },
-    { q: "Where would we find you?", a: [
-      { t: "City streets after midnight",          m: { setting: "City",      time: "Midnight" } },
-      { t: "On the beach as the sun goes down",    m: { setting: "Beach",     time: "Dusk" } },
-      { t: "A mountain trail at first light",      m: { setting: "Mountains", time: "Dawn" } },
-      { t: "A country porch on a lazy afternoon",  m: { setting: "Country",   time: "Afternoon" } } ] },
-    { q: "Be honest \u2014 how have you been feeling lately?", a: [
-      { t: "On top of the world",        m: { mood: "Happy" } },
-      { t: "A little blue",              m: { mood: "Sad" } },
-      { t: "Restless and on edge",       m: { mood: "Fear" } },
-      { t: "Fired up and ready to fight", m: { mood: "Anger" } } ] },
-    { q: "Pick tonight\u2019s movie.", a: [
-      { t: "Something surreal and dreamlike",              m: { vibe: "Dreamy" } },
-      { t: "An old favorite you\u2019ve seen a hundred times", m: { vibe: "Nostalgic" } },
-      { t: "A sweeping love story",                        m: { vibe: "Romantic" } },
-      { t: "A heist where the underdogs win",              m: { vibe: "Rebellious" } } ] },
-    { q: "How do you recharge?", a: [
-      { t: "Dancing until my feet hurt",                   m: { energy: "Physical",  pacing: "Allegro" } },
-      { t: "A long heart-to-heart with a friend",          m: { energy: "Emotional", pacing: "Andante" } },
-      { t: "Getting lost in a puzzle or a good book",      m: { energy: "Mental",    pacing: "Moderato" } },
-      { t: "Quiet time alone \u2014 stargazing, meditating", m: { energy: "Spiritual", pacing: "Adagio" } } ] }
+    { q: "A wizard lets you control the weather for one day. You pick\u2026", a: [
+      { t: "Crank the sun to 11. Sunburn season, baby.",     m: { season: "Summer", weather: "Sunny" } },
+      { t: "Sweater weather with a side of overcast",        m: { season: "Fall",   weather: "Cloudy" } },
+      { t: "Freezing rain, so you can stay in and brood",    m: { season: "Winter", weather: "Rainy" } },
+      { t: "A spring thunderstorm. Make it dramatic.",       m: { season: "Spring", weather: "Stormy" } } ] },
+    { q: "You\u2019ve been cast in a music video. Where\u2019s the shoot?", a: [
+      { t: "A neon-lit alley at 3 a.m.",                     m: { setting: "City",      time: "Midnight" } },
+      { t: "Slow-mo on the beach at golden hour",            m: { setting: "Beach",     time: "Dusk" } },
+      { t: "A mountaintop at sunrise, hair blowing dramatically", m: { setting: "Mountains", time: "Dawn" } },
+      { t: "A hay bale, a pickup truck and a lazy afternoon", m: { setting: "Country",   time: "Afternoon" } } ] },
+    { q: "Your houseplant can talk. What\u2019s it telling the other plants about you?", a: [
+      { t: "\u201cThey hum while they water me. It\u2019s a lot.\u201d",      m: { mood: "Happy" } },
+      { t: "\u201cThey play sad songs to me at night.\u201d",                   m: { mood: "Sad" } },
+      { t: "\u201cThey checked the locks twice. Then again.\u201d",             m: { mood: "Fear" } },
+      { t: "\u201cThey yelled at the toaster again.\u201d",                     m: { mood: "Anger" } } ] },
+    { q: "You find a secret door in your basement. What\u2019s behind it?", a: [
+      { t: "A floating forest where the clocks melt",        m: { vibe: "Dreamy" } },
+      { t: "Your childhood bedroom, exactly as you left it", m: { vibe: "Nostalgic" } },
+      { t: "A candlelit table set for two",                  m: { vibe: "Romantic" } },
+      { t: "A getaway car with the engine running",          m: { vibe: "Rebellious" } } ] },
+    { q: "It\u2019s the final round. Pick your lifeline!", a: [
+      { t: "Sprint the obstacle course",                     m: { energy: "Physical",  pacing: "Allegro" } },
+      { t: "Phone a friend (and cry a little)",              m: { energy: "Emotional", pacing: "Andante" } },
+      { t: "Solve the giant puzzle board",                   m: { energy: "Mental",    pacing: "Moderato" } },
+      { t: "Close your eyes and trust the universe",         m: { energy: "Spiritual", pacing: "Adagio" } } ] }
   ];
 
   // How much a match on each criterion counts. Mood and vibe weigh most.
@@ -582,11 +655,6 @@
   const quizEl = document.getElementById("quiz");
   const stage = document.getElementById("stage");
   const LETTERS = ["A", "B", "C", "D"];
-  const PHRASE = {
-    time:    { Dawn: "at dawn", Afternoon: "in the afternoon", Dusk: "at dusk", Midnight: "at midnight" },
-    setting: { City: "in the city", Beach: "on the beach", Mountains: "in the mountains", Country: "in the country" },
-    mood:    { Happy: "on top of the world", Sad: "a little blue", Fear: "restless", Anger: "fired up" }
-  };
   let answers = [];
 
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -613,23 +681,19 @@
 
   function showResult() {
     const song = pickSong(answers);
-    const lc = v => v.toLowerCase();
     stage.innerHTML = `
       <div class="result">
         <span class="pill">Your Song</span>
         <p class="kicker">You are&hellip;</p>
         <h2 class="song y3d">${esc(song.title)}</h2>
-        <p class="blurb">
-          You're a <b>${esc(lc(song.season))}</b> soul who comes alive <b>${esc(PHRASE.time[song.time])}</b>,
-          most at home <b>${esc(PHRASE.setting[song.setting])}</b> under <b>${esc(lc(song.weather))}</b> skies.
-          Lately you've been feeling <b>${esc(PHRASE.mood[song.mood])}</b>, your heart runs <b>${esc(lc(song.vibe))}</b>,
-          your energy is <b>${esc(lc(song.energy))}</b>, and you move through life at ${/^[aeiou]/i.test(song.pacing) ? "an" : "a"} <b>${esc(lc(song.pacing))}</b> pace.
-        </p>
         <div class="tags">
           ${["season", "time", "mood", "vibe", "weather", "energy", "setting", "pacing"].map(k => `<span>${esc(song[k])}</span>`).join("")}
         </div>
         <div class="actions">
-          <a class="btn" href="${esc(song.link)}" target="_blank" rel="noopener">Listen On Spotify</a>
+          <div class="spotify-wrap">
+            <i class="spark s1">&#10022;</i><i class="spark s2">&#10022;</i><i class="spark s3">&#10022;</i><i class="spark s4">&#10022;</i><i class="spark s5">&#10022;</i><i class="spark s6">&#10022;</i>
+            <a class="btn spotify" href="${esc(song.link)}" target="_blank" rel="noopener">Listen On Spotify</a>
+          </div>
           <button type="button" class="btn ghost" id="shareBtn">Tell Your Friends</button>
         </div>
         <div class="toast" id="toast" role="status"></div>
