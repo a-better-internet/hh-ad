@@ -180,22 +180,9 @@
     text-shadow: 0 2px 6px rgba(8, 2, 35, .5);
   }
 
-  .tagline {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px 24px;
-    font-weight: 700;
-    font-size: clamp(.78rem, 1.3vw, .95rem);
-    letter-spacing: .08em;
-    text-transform: uppercase;
-    margin-top: 6px;
-  }
-
   /* ---------- COMING SOON ---------- */
   .soon {
-    margin-top: clamp(56px, 8vw, 88px);
+    margin-top: clamp(36px, 5vw, 56px);
     text-align: center;
   }
   .soon .pill {
@@ -237,7 +224,6 @@
     .headline { font-size: clamp(2rem, 10.5vw, 3rem); }
     .hero { grid-template-columns: 1fr; }
     .qmarks { position: absolute; right: 0; top: -20px; width: 120px; opacity: .45; z-index: -1; }
-    .tagline { justify-content: center; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -265,7 +251,6 @@
         <div class="step"><span class="num">2</span><span class="label">Get Your<br>Song</span></div>
         <div class="step"><span class="num">3</span><span class="label">Unlock Your<br>Potential</span></div>
         <div class="step"><span class="num">4</span><span class="label">Tell Your<br>Friends</span></div>
-        <div class="tagline"><span>No Wrong Answers!</span></div>
       </div>
     </section>
 
